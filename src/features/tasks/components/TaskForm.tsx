@@ -2,6 +2,7 @@ import type { TaskFormData } from "../../../types/task";
 import styles from "../styles/taskForm.module.css";
 
 type Props = {
+  id?: string;
   formData: TaskFormData; // フォームデータをTaskFormData型で受け取ります
   onChange: (
     e: React.ChangeEvent<
@@ -11,7 +12,7 @@ type Props = {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void; // フォームが送信されたときに呼ばれる関数の型
 };
 
-export default function TaskForm({ formData, onChange, onSubmit }: Props) {
+export default function TaskForm({ id,formData, onChange, onSubmit }: Props) {
   return (
     <form onSubmit={onSubmit} className={styles.form}>
       <div className={styles.formGroup}>
@@ -52,7 +53,7 @@ export default function TaskForm({ formData, onChange, onSubmit }: Props) {
         />
       </div>
       <button type="submit" className={styles.submitButton}>
-        作成する
+        {id ? "更新する" : "作成する"} {/* idがあれば更新、なければ作成 */}
       </button>
     </form>
   );
