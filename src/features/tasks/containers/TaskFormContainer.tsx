@@ -12,6 +12,7 @@ export default function TaskFormContainer() {
     description: "",
     priority: "medium", // 初期値として medium を設定
     dueDate: "",
+    status: false // 新規作成時は未完了とするため、statusはfalseに設定
   });
 
   const navigate = useNavigate();
